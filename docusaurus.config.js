@@ -1,6 +1,8 @@
 'use strict';
 
-var isProd = process.env.NODE_ENV === 'production';
+const {themes} = require('prism-react-renderer');
+
+const isProd = process.env.NODE_ENV === 'production';
 
 module.exports = {
   title: 'gulp.js',
@@ -53,27 +55,25 @@ module.exports = {
           href: 'https://github.com/sponsors/gulpjs',
           label: 'Donate',
           position: 'left',
+<<<<<<< HEAD
         },
         {
           to: 'docs/cn/support/for-enterprise',
           label: 'Enterprise',
           position: 'left',
           emphasis: true,
+=======
+          className: 'emphasis',
+>>>>>>> 3fce53c25eebb80dbad53afcabaeeffd74cdcc4f
         },
         {
           href: 'https://twitter.com/gulpjs',
-          logo: {
-            alt: 'Gulp on Twitter',
-            src: 'img/twitter.svg',
-          },
+          html: '<img class="navbarIcon" src="/img/twitter.svg" alt="Gulp on Twitter" />',
           position: 'right'
         },
         {
           href: 'https://medium.com/gulpjs',
-          logo: {
-            alt: 'The gulp blog',
-            src: 'img/medium.svg',
-          },
+          html: '<img class="navbarIcon" src="/img/medium.svg" alt="The gulp blog" />',
           position: 'right'
         },
       ]
@@ -128,18 +128,13 @@ module.exports = {
       // One of:
       // dracula, duotoneDark, duotoneLight, github, nightOwl, nightOwlLight,
       // oceanicNext, palenight, shad esOfPurple, ultramin, vsDark
-      theme: require('prism-react-renderer/themes/vsDark'),
+      theme: themes.vsDark,
     },
     algolia: {
-      apiKey: 'a6ef919bce0b83de1bcbad1d4ef753f8',
+      appId: 'HQ9BYTRO7N',
+      apiKey: 'e0f1bf55fa3f4fb5150c708638b02e22',
       indexName: 'gulpjs',
       algoliaOptions: {} // Optional, if provided by Algolia
-    },
-    googleAnalytics: {
-      trackingID: 'UA-128126650-1',
-    },
-    gtag: {
-      trackingID: 'UA-128126650-1',
     },
     companyLogos: [
       // Stopped donating on April 1, 2020
@@ -200,25 +195,34 @@ module.exports = {
       //     flexBasis: '80px',
       //   },
       // },
-      {
-        href: 'https://word.tips/',
-        src: 'sponsor-logos/word-tips.png',
-        alt: 'WordTips logo',
-        title: 'WordTips',
-        style: {
-          flexBasis: '150px',
-        },
-      },
-      // Stopped donating on June 15th, 2022
+      // Stopped donating in Sept 2023
       // {
-      //   href: 'https://developer.americanexpress.com',
-      //   src: 'sponsor-logos/american-express.svg',
-      //   alt: 'American Express',
-      //   title: 'American Express',
+      //   href: 'https://word.tips/',
+      //   src: 'sponsor-logos/word-tips.png',
+      //   alt: 'WordTips logo',
+      //   title: 'WordTips',
       //   style: {
-      //     flexBasis: '145px',
+      //     flexBasis: '150px',
       //   },
       // },
+      {
+        href: 'https://developer.americanexpress.com',
+        src: 'sponsor-logos/american-express.svg',
+        alt: 'American Express',
+        title: 'American Express',
+        style: {
+          flexBasis: '145px',
+        },
+      },
+      {
+        href: 'https://webweekly.email/',
+        src: 'sponsor-logos/web-weekly.svg',
+        alt: 'Web Weekly - Your friendly web dev newsletter',
+        title: 'Web Weekly - Your friendly web dev newsletter',
+        style: {
+          flexBasis: '175px',
+        }
+      }
     ]
   },
   stylesheets: [
@@ -240,8 +244,12 @@ module.exports = {
     }],
     ['docusaurus-plugin-sass', {}],
     ['@docusaurus/plugin-content-pages', {}],
-    isProd && ['@docusaurus/plugin-google-analytics', {}],
-    isProd && ['@docusaurus/plugin-google-gtag', {}],
+    isProd && ['@docusaurus/plugin-google-analytics', {
+      trackingID: 'UA-128126650-1',
+    }],
+    isProd && ['@docusaurus/plugin-google-gtag', {
+      trackingID: 'UA-128126650-1',
+    }],
     isProd && ['@docusaurus/plugin-sitemap', {}],
   ]
 };
