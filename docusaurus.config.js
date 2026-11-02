@@ -43,20 +43,15 @@ module.exports = {
           position: 'left',
         },
         {
+          to: 'blog',
+          label: 'Blog',
+          position: 'left'
+        },
+        {
           href: 'https://github.com/sponsors/gulpjs',
           label: 'Donate',
           position: 'left',
           className: 'emphasis',
-        },
-        {
-          href: 'https://twitter.com/gulpjs',
-          html: '<img class="navbarIcon" src="/img/twitter.svg" alt="Gulp on Twitter" />',
-          position: 'right'
-        },
-        {
-          href: 'https://medium.com/gulpjs',
-          html: '<img class="navbarIcon" src="/img/medium.svg" alt="The gulp blog" />',
-          position: 'right'
         },
       ]
     },
@@ -92,8 +87,8 @@ module.exports = {
               label: 'Stack Overflow',
             },
             {
-              href: 'https://twitter.com/gulpjs',
-              label: 'Twitter',
+              href: 'https://github.com/orgs/gulpjs/discussions',
+              label: 'Discussions',
             }
           ]
         },
@@ -141,15 +136,16 @@ module.exports = {
       //     flexBasis: '200px',
       //   },
       // },
-      {
-        href: 'https://www.codeinwp.com/',
-        src: 'sponsor-logos/codeinwp.svg',
-        alt: 'CodeinWP',
-        title: 'CodeinWP',
-        style: {
-          flexBasis: '150px',
-        },
-      },
+      // Stopped donating on October 1st, 2025
+      // {
+      //   href: 'https://www.codeinwp.com/',
+      //   src: 'sponsor-logos/codeinwp.svg',
+      //   alt: 'CodeinWP',
+      //   title: 'CodeinWP',
+      //   style: {
+      //     flexBasis: '150px',
+      //   },
+      // },
       // Stopped donating on May 2nd, 2020
       // {
       //   href: 'https://clay.global/',
@@ -180,25 +176,32 @@ module.exports = {
       //     flexBasis: '150px',
       //   },
       // },
-      {
-        href: 'https://developer.americanexpress.com',
-        src: 'sponsor-logos/american-express.svg',
-        alt: 'American Express',
-        title: 'American Express',
-        style: {
-          flexBasis: '145px',
-        },
-      },
-      {
-        href: 'https://webweekly.email/',
-        src: 'sponsor-logos/web-weekly.svg',
-        alt: 'Web Weekly - Your friendly web dev newsletter',
-        title: 'Web Weekly - Your friendly web dev newsletter',
-        style: {
-          flexBasis: '175px',
-        }
+      // Stopped donating on March 6th, 2025
+      // {
+      //   href: 'https://developer.americanexpress.com',
+      //   src: 'sponsor-logos/american-express.svg',
+      //   alt: 'American Express',
+      //   title: 'American Express',
+      //   style: {
+      //     flexBasis: '145px',
+      //   },
+      // },
+      // Partnership ended in June 2024
+      // {
+      //   href: 'https://webweekly.email/',
+      //   src: 'sponsor-logos/web-weekly.svg',
+      //   alt: 'Web Weekly - Your friendly web dev newsletter',
+      //   title: 'Web Weekly - Your friendly web dev newsletter',
+      //   style: {
+      //     flexBasis: '175px',
+      //   }
+      // }
+    ],
+    blog: {
+      sidebar: {
+        groupByYear: false
       }
-    ]
+    }
   },
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;1,400&family=Roboto:wght@900&display=swap'
@@ -210,6 +213,11 @@ module.exports = {
     ['@docusaurus/theme-search-algolia', {}]
   ],
   plugins: [
+    ['@docusaurus/plugin-content-blog', {
+      blogSidebarCount: 'ALL',
+      blogDescription: 'Curated articles for our community.',
+      blogSidebarTitle: 'All posts'
+    }],
     ['@docusaurus/plugin-content-docs', {
       path: 'docs',
       sidebarPath: require.resolve('./sidebars.json'),
@@ -217,14 +225,7 @@ module.exports = {
       // to support translations and v2 doesn't support them yet
       routeBasePath: 'docs/en/',
     }],
-    ['docusaurus-plugin-sass', {}],
     ['@docusaurus/plugin-content-pages', {}],
-    isProd && ['@docusaurus/plugin-google-analytics', {
-      trackingID: 'UA-128126650-1',
-    }],
-    isProd && ['@docusaurus/plugin-google-gtag', {
-      trackingID: 'UA-128126650-1',
-    }],
     isProd && ['@docusaurus/plugin-sitemap', {}],
   ]
 };
