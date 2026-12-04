@@ -1,6 +1,8 @@
 'use strict';
 
-var isProd = process.env.NODE_ENV === 'production';
+const {themes} = require('prism-react-renderer');
+
+const isProd = process.env.NODE_ENV === 'production';
 
 module.exports = {
   title: 'gulp.js',
@@ -50,9 +52,15 @@ module.exports = {
           position: 'left',
         },
         {
+          to: 'blog',
+          label: 'Blog',
+          position: 'left'
+        },
+        {
           href: 'https://github.com/sponsors/gulpjs',
           label: 'Donate',
           position: 'left',
+<<<<<<< HEAD
         },
         {
           to: 'docs/cn/support/for-enterprise',
@@ -75,6 +83,9 @@ module.exports = {
             src: 'img/medium.svg',
           },
           position: 'right'
+=======
+          className: 'emphasis',
+>>>>>>> 1e8a8acf0348c778ce1939e18f8514423bf1e896
         },
       ]
     },
@@ -117,8 +128,8 @@ module.exports = {
               label: 'Stack Overflow',
             },
             {
-              href: 'https://twitter.com/gulpjs',
-              label: 'Twitter',
+              href: 'https://github.com/orgs/gulpjs/discussions',
+              label: 'Discussions',
             }
           ]
         },
@@ -128,18 +139,13 @@ module.exports = {
       // One of:
       // dracula, duotoneDark, duotoneLight, github, nightOwl, nightOwlLight,
       // oceanicNext, palenight, shad esOfPurple, ultramin, vsDark
-      theme: require('prism-react-renderer/themes/vsDark'),
+      theme: themes.vsDark,
     },
     algolia: {
-      apiKey: 'a6ef919bce0b83de1bcbad1d4ef753f8',
+      appId: 'HQ9BYTRO7N',
+      apiKey: 'e0f1bf55fa3f4fb5150c708638b02e22',
       indexName: 'gulpjs',
       algoliaOptions: {} // Optional, if provided by Algolia
-    },
-    googleAnalytics: {
-      trackingID: 'UA-128126650-1',
-    },
-    gtag: {
-      trackingID: 'UA-128126650-1',
     },
     companyLogos: [
       // Stopped donating on April 1, 2020
@@ -171,15 +177,16 @@ module.exports = {
       //     flexBasis: '200px',
       //   },
       // },
-      {
-        href: 'https://www.codeinwp.com/',
-        src: 'sponsor-logos/codeinwp.svg',
-        alt: 'CodeinWP',
-        title: 'CodeinWP',
-        style: {
-          flexBasis: '150px',
-        },
-      },
+      // Stopped donating on October 1st, 2025
+      // {
+      //   href: 'https://www.codeinwp.com/',
+      //   src: 'sponsor-logos/codeinwp.svg',
+      //   alt: 'CodeinWP',
+      //   title: 'CodeinWP',
+      //   style: {
+      //     flexBasis: '150px',
+      //   },
+      // },
       // Stopped donating on May 2nd, 2020
       // {
       //   href: 'https://clay.global/',
@@ -200,16 +207,17 @@ module.exports = {
       //     flexBasis: '80px',
       //   },
       // },
-      {
-        href: 'https://word.tips/',
-        src: 'sponsor-logos/word-tips.png',
-        alt: 'WordTips logo',
-        title: 'WordTips',
-        style: {
-          flexBasis: '150px',
-        },
-      },
-      // Stopped donating on June 15th, 2022
+      // Stopped donating in Sept 2023
+      // {
+      //   href: 'https://word.tips/',
+      //   src: 'sponsor-logos/word-tips.png',
+      //   alt: 'WordTips logo',
+      //   title: 'WordTips',
+      //   style: {
+      //     flexBasis: '150px',
+      //   },
+      // },
+      // Stopped donating on March 6th, 2025
       // {
       //   href: 'https://developer.americanexpress.com',
       //   src: 'sponsor-logos/american-express.svg',
@@ -219,7 +227,22 @@ module.exports = {
       //     flexBasis: '145px',
       //   },
       // },
-    ]
+      // Partnership ended in June 2024
+      // {
+      //   href: 'https://webweekly.email/',
+      //   src: 'sponsor-logos/web-weekly.svg',
+      //   alt: 'Web Weekly - Your friendly web dev newsletter',
+      //   title: 'Web Weekly - Your friendly web dev newsletter',
+      //   style: {
+      //     flexBasis: '175px',
+      //   }
+      // }
+    ],
+    blog: {
+      sidebar: {
+        groupByYear: false
+      }
+    }
   },
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;1,400&family=Roboto:wght@900&display=swap'
@@ -231,6 +254,11 @@ module.exports = {
     ['@docusaurus/theme-search-algolia', {}]
   ],
   plugins: [
+    ['@docusaurus/plugin-content-blog', {
+      blogSidebarCount: 'ALL',
+      blogDescription: 'Curated articles for our community.',
+      blogSidebarTitle: 'All posts'
+    }],
     ['@docusaurus/plugin-content-docs', {
       path: 'docs',
       sidebarPath: require.resolve('./sidebars.json'),
@@ -238,10 +266,7 @@ module.exports = {
       // to support translations and v2 doesn't support them yet
       routeBasePath: 'docs/cn/',
     }],
-    ['docusaurus-plugin-sass', {}],
     ['@docusaurus/plugin-content-pages', {}],
-    isProd && ['@docusaurus/plugin-google-analytics', {}],
-    isProd && ['@docusaurus/plugin-google-gtag', {}],
     isProd && ['@docusaurus/plugin-sitemap', {}],
   ]
 };
