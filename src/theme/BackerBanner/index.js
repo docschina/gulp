@@ -3,9 +3,9 @@ import classnames from 'classnames';
 import shuffle from 'lodash.shuffle';
 import ExternalLink from '@theme/ExternalLink';
 
-import styles from './banner.module.scss';
+import styles from './banner.module.css';
 
-const sponsorsURL = 'https://serve.onegraph.com/graphql?app_id=c8251aa1-22ab-4dca-9e57-e7c335ddcd7c';
+const sponsorsURL = '';
 
 function between5And250(backer) {
   if (!backer.tier) {
@@ -54,7 +54,6 @@ async function getBackers() {
     const {
       name,
       openCollectiveHandle,
-      twitterHandle,
       githubHandle,
       avatarUrl
     } = backer.sponsor;
@@ -64,13 +63,11 @@ async function getBackers() {
     let href;
     if (githubHandle) {
       href = `https://github.com/${githubHandle}`;
-    } else if (twitterHandle) {
-      href = `https://twitter.com/${twitterHandle}`;
     } else {
       href = `https://opencollective.com/${openCollectiveHandle}`
     }
 
-    let usersName = name || githubHandle || twitterHandle || openCollectiveHandle || '';
+    let usersName = name || githubHandle || openCollectiveHandle || '';
 
     results.push({
       key: href,
